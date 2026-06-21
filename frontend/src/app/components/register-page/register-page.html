@@ -1,0 +1,60 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="icon-badge">✍️</div>
+    <h1>Create Account</h1>
+    <h3>Join and start blogging</h3>
+    <form
+        name="form"
+        (ngSubmit)="onSubmit()"
+        #f="ngForm">
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+            type="text"
+            name="username"
+            [(ngModel)]="form.username"
+            required
+            #username="ngModel"
+            placeholder="Choose a username" />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+            type="password"
+            name="password"
+            [(ngModel)]="form.password"
+            required
+            #password="ngModel"
+            placeholder="Choose a password" />
+      </div>
+
+      <div class="form-group">
+        <label for="firstName">First Name</label>
+        <input
+            type="text"
+            name="firstName"
+            [(ngModel)]="form.firstName"
+            required
+            #firstName="ngModel"
+            placeholder="Your first name" />
+      </div>
+
+      <div class="form-group">
+        <label for="lastName">Last Name</label>
+        <input
+            type="text"
+            name="lastName"
+            [(ngModel)]="form.lastName"
+            required
+            #lastName="ngModel"
+            placeholder="Your last name" />
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="switch-link">Already have an account? <a href="/login">Login here</a></p>
+  </div>
+</div>

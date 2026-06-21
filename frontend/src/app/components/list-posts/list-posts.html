@@ -1,0 +1,50 @@
+<div class="page-wrapper">
+  <nav class="top-nav">
+    <div class="brand">📰 BuzzBlog</div>
+    <div class="nav-links">
+      @if (isLoggedIn) {
+        <a href="#" (click)="logout()">Logout</a>
+      } @else {
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+      }
+    </div>
+  </nav>
+
+  <!-- Hero header -->
+  <div class="list-hero">
+    <div class="list-hero-inner">
+      <p class="list-hero-eyebrow">Community Feed</p>
+      <h1 class="list-hero-title">Latest Posts</h1>
+      <p class="list-hero-sub">Catch up on what the community is sharing</p>
+    </div>
+  </div>
+
+  <!-- Posts -->
+  <main class="posts-wrap">
+    <div class="posts-grid">
+      @for (post of posts(); track post.id) {
+        <a href="/posts/{{ post.id }}" class="post-card">
+          <div class="post-card-header">
+            <div class="author-avatar">{{ post.firstName?.[0] }}{{ post.lastName?.[0] }}</div>
+            <div class="author-info">
+              <span class="author-name">{{ post.firstName }} {{ post.lastName }}</span>
+              <span class="post-date">{{ post.dateCreated | date:'MMM d, y' }}</span>
+            </div>
+          </div>
+          <h3 class="post-title">{{ post.title }}</h3>
+          <p class="post-excerpt">{{ post.body }}</p>
+          <span class="read-more">Read more →</span>
+        </a>
+      }
+    </div>
+
+    @if (posts().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">✍️</div>
+        <p class="empty-title">No posts yet</p>
+        <p class="empty-sub">Be the first to share something with the community.</p>
+      </div>
+    }
+  </main>
+</div>
