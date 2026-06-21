@@ -1,60 +1,76 @@
 <div class="auth-container">
+  <div class="auth-backdrop"></div>
   <div class="auth-card">
-    <div class="icon-badge">✍️</div>
-    <h1>Create Account</h1>
-    <h3>Join and start blogging</h3>
+    <p class="auth-eyebrow">Join the community</p>
+    <h1 class="auth-title">Create your <em>BuzzBlog</em> account</h1>
+    <p class="auth-sub">Start sharing your stories with everyone.</p>
+
     <form
         name="form"
         (ngSubmit)="onSubmit()"
         #f="ngForm">
 
+      @if (errorMessage) {
+        <div class="auth-error">{{ errorMessage }}</div>
+      }
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First name</label>
+          <input
+              id="firstName"
+              type="text"
+              name="firstName"
+              [(ngModel)]="form.firstName"
+              required
+              #firstName="ngModel"
+              placeholder="Jane"
+              autocomplete="given-name" />
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last name</label>
+          <input
+              id="lastName"
+              type="text"
+              name="lastName"
+              [(ngModel)]="form.lastName"
+              required
+              #lastName="ngModel"
+              placeholder="Doe"
+              autocomplete="family-name" />
+        </div>
+      </div>
+
       <div class="form-group">
         <label for="username">Username</label>
         <input
+            id="username"
             type="text"
             name="username"
             [(ngModel)]="form.username"
             required
             #username="ngModel"
-            placeholder="Choose a username" />
+            placeholder="Choose a username"
+            autocomplete="username" />
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
         <input
+            id="password"
             type="password"
             name="password"
             [(ngModel)]="form.password"
             required
             #password="ngModel"
-            placeholder="Choose a password" />
+            placeholder="Choose a password"
+            autocomplete="new-password" />
       </div>
 
-      <div class="form-group">
-        <label for="firstName">First Name</label>
-        <input
-            type="text"
-            name="firstName"
-            [(ngModel)]="form.firstName"
-            required
-            #firstName="ngModel"
-            placeholder="Your first name" />
-      </div>
-
-      <div class="form-group">
-        <label for="lastName">Last Name</label>
-        <input
-            type="text"
-            name="lastName"
-            [(ngModel)]="form.lastName"
-            required
-            #lastName="ngModel"
-            placeholder="Your last name" />
-      </div>
-
-      <button type="submit">Register</button>
+      <button type="submit" [disabled]="f.invalid">Create account</button>
     </form>
 
-    <p class="switch-link">Already have an account? <a href="/login">Login here</a></p>
+    <p class="switch-link">Already have an account? <a routerLink="/login">Log in here</a></p>
   </div>
 </div>

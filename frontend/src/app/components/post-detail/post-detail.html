@@ -1,17 +1,23 @@
 <div class="page-wrapper">
   <nav class="top-nav">
-    <div class="brand">📰 BuzzBlog</div>
+    <div class="brand"><span class="brand-mark">📰</span>BuzzBlog</div>
     <div class="nav-links">
-      <a href="/login">Login</a>
-      <a href="/register">Register</a>
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
     </div>
   </nav>
 
   @if (post(); as p) {
     <!-- Hero banner with post title -->
     <div class="post-hero">
+      <div class="post-hero-image" [style.background-image]="'url(' + coverImage(p.id) + ')'"></div>
+      <div class="post-hero-overlay"></div>
       <div class="post-hero-inner">
-        <a href="/" class="back-link">← Back to posts</a>
+        <a routerLink="/" class="back-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Back to posts
+        </a>
+        <p class="post-hero-eyebrow">Community Story</p>
         <h1 class="post-hero-title">{{ p.title }}</h1>
         <div class="post-hero-meta">
           <div class="author-avatar">{{ p.firstName?.[0] }}{{ p.lastName?.[0] }}</div>
@@ -30,8 +36,16 @@
       </article>
 
       <div class="post-footer">
-        <a href="/" class="btn-secondary">← All Posts</a>
+        <a routerLink="/" class="btn-secondary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          All Posts
+        </a>
       </div>
     </main>
+  } @else {
+    <div class="post-loading">
+      <div class="post-loading-pulse"></div>
+      <p>Loading post…</p>
+    </div>
   }
 </div>

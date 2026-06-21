@@ -16,6 +16,8 @@ export class RegisterPage implements OnInit {
     lastName: null
   }
 
+  errorMessage: string = '';
+
   constructor(private http: HttpClient,
     private route: Router) { }
 
@@ -27,10 +29,17 @@ export class RegisterPage implements OnInit {
       username, password, firstName, lastName
     } = this.form
 
+    this.errorMessage = '';
     console.log(this.form);
 
-    this.http.post("https://localhost:7177/api/Login/register", this.form, {responseType: 'text'}).subscribe(data => {
-      this.route.navigate(['/login'])
+    this.http.post("https://localhost:7177/api/Login/register", this.form, { responseType: 'text' }).subscribe({
+      next: (data) => {
+        this.route.navigate(['/login'])
+      },
+      error: (err) => {
+        console.error('Registration failed:', err);
+        this.errorMessage = 'Something went wrong creating your account. That username may already be taken.';
+      }
     })
   }
 }

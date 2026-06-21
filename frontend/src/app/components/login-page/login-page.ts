@@ -16,6 +16,8 @@ export class LoginPage implements OnInit {
     password: null
   }
 
+  errorMessage: string = '';
+
   constructor(
     private authService: AuthService,
     private tokenStorage: TokenStorage,
@@ -31,6 +33,7 @@ export class LoginPage implements OnInit {
 
   onSubmit() {
     const { username, password } = this.form;
+    this.errorMessage = '';
 
     this.http.post("https://localhost:7177/api/Login/login",
       { username, password },
@@ -43,6 +46,7 @@ export class LoginPage implements OnInit {
       },
       error: (err) => {
         console.error('Login failed:', err);
+        this.errorMessage = 'Incorrect email or password. Please try again.';
       }
     });
   }
